@@ -1,10 +1,5 @@
-// src/app/[locale]/layout.js
 import './globals.css';
-// import {hasLocale} from 'next-intl';
-// import {notFound} from 'next/navigation';
 import {routing} from '@/i18n/routing';
-import getRequestConfig from '@/i18n/request';
-// import {setRequestLocale} from 'next-intl/server';
 import Script from 'next/script';
 import ClientProviders from '@/components/ClientProvider';
 
@@ -23,16 +18,7 @@ const themeInitializerScript = `
   } catch (_) {}
 `;
 
-export default async function LocaleLayout({children, params}) {
-  // 1️⃣ Validate locale
-  // const {locale} = await params;
-  // if (!hasLocale(routing.locales, locale)) notFound();
-
-  // // 2️⃣ Tell next‑intl about this request
-  // setRequestLocale(locale);
-
-  // 3️⃣ Load translation messages
-  // const {messages} = await getRequestConfig({requestLocale: locale});
+export default async function LocaleLayout({children}) {
 
   return (
     <html lang={"en"} className="scroll-smooth">
@@ -49,9 +35,4 @@ export default async function LocaleLayout({children, params}) {
       </body>
     </html>
   );
-}
-
-/* Optional: prerender every locale */
-export function generateStaticParams() {
-  return routing.locales.map(locale => ({locale}));
 }
