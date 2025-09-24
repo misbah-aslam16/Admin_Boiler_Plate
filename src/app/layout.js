@@ -1,10 +1,10 @@
 // src/app/[locale]/layout.js
-import '../globals.css';
-import {hasLocale} from 'next-intl';
-import {notFound} from 'next/navigation';
+import './globals.css';
+// import {hasLocale} from 'next-intl';
+// import {notFound} from 'next/navigation';
 import {routing} from '@/i18n/routing';
 import getRequestConfig from '@/i18n/request';
-import {setRequestLocale} from 'next-intl/server';
+// import {setRequestLocale} from 'next-intl/server';
 import Script from 'next/script';
 import ClientProviders from '@/components/ClientProvider';
 
@@ -25,17 +25,17 @@ const themeInitializerScript = `
 
 export default async function LocaleLayout({children, params}) {
   // 1️⃣ Validate locale
-  const {locale} = await params;
-  if (!hasLocale(routing.locales, locale)) notFound();
+  // const {locale} = await params;
+  // if (!hasLocale(routing.locales, locale)) notFound();
 
-  // 2️⃣ Tell next‑intl about this request
-  setRequestLocale(locale);
+  // // 2️⃣ Tell next‑intl about this request
+  // setRequestLocale(locale);
 
   // 3️⃣ Load translation messages
-  const {messages} = await getRequestConfig({requestLocale: locale});
+  // const {messages} = await getRequestConfig({requestLocale: locale});
 
   return (
-    <html lang={locale} className="scroll-smooth">
+    <html lang={"en"} className="scroll-smooth">
       <head>
         <Script id="theme-init" strategy="beforeInteractive">
           {themeInitializerScript}
@@ -43,7 +43,7 @@ export default async function LocaleLayout({children, params}) {
       </head>
       <body>
         {/* All client wrappers live inside ClientProviders */}
-        <ClientProviders locale={locale} messages={messages}>
+        <ClientProviders>
           {children}
         </ClientProviders>
       </body>
